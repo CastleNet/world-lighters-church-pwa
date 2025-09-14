@@ -1,0 +1,360 @@
+{
+  "churchInfo": {
+    "name": "World Lighters Church",
+    "tagline": "Illuminating the world with God's love and light",
+    "address": "123 Faith Avenue, Light City, LC 12345",
+    "phone": "(555) 123-4567",
+    "email": "info@worldlighterschurch.org",
+    "website": "www.worldlighterschurch.org",
+    "pastor": "Pastor Johnson",
+    "founded": "1995"
+  },
+  "serviceSchedule": {
+    "sunday": {
+      "name": "Sunday Morning Worship",
+      "time": "9:00 AM - 11:30 AM",
+      "description": "Join us for uplifting worship and inspiring messages",
+      "activities": ["Worship", "Sermon", "Prayer", "Fellowship"]
+    },
+    "wednesday": {
+      "name": "Wednesday Bible Study",
+      "time": "7:00 PM - 8:30 PM",
+      "description": "Deep dive into God's word with our community",
+      "activities": ["Bible Study", "Discussion Groups", "Prayer"]
+    },
+    "friday": {
+      "name": "Prayer & Fellowship",
+      "time": "6:00 PM - 7:30 PM",
+      "description": "Connect with others in prayer and fellowship",
+      "activities": ["Prayer Circle", "Fellowship", "Testimonies"]
+    }
+  },
+  "ministries": [
+    {
+      "name": "Youth Ministry",
+      "description": "Empowering young minds with faith and purpose",
+      "leader": "Youth Pastor Mark",
+      "meetingTime": "Saturdays 4:00 PM",
+      "ageGroup": "12-25 years"
+    },
+    {
+      "name": "Women's Ministry",
+      "description": "Building strong women of faith through fellowship and study",
+      "leader": "Sister Mary Grace",
+      "meetingTime": "2nd Saturday each month, 10:00 AM",
+      "ageGroup": "18+ years"
+    },
+    {
+      "name": "Men's Brotherhood",
+      "description": "Developing godly men through accountability and growth",
+      "leader": "Deacon Robert Smith",
+      "meetingTime": "1st Saturday each month, 8:00 AM",
+      "ageGroup": "18+ years"
+    },
+    {
+      "name": "Children's Ministry",
+      "description": "Teaching children about God's love through fun activities",
+      "leader": "Teacher Sarah Johnson",
+      "meetingTime": "Sundays during main service",
+      "ageGroup": "3-12 years"
+    },
+    {
+      "name": "Music Ministry",
+      "description": "Worship through music and song",
+      "leader": "Music Minister Lisa",
+      "meetingTime": "Thursdays 7:00 PM (practice)",
+      "ageGroup": "All ages welcome"
+    },
+    {
+      "name": "Community Outreach",
+      "description": "Serving our local community with love",
+      "leader": "Deacon Michael Thompson",
+      "meetingTime": "3rd Saturday each month, 9:00 AM",
+      "ageGroup": "All ages welcome"
+    }
+  ],
+  "bookstore": [
+    {
+      "id": 1,
+      "title": "Walking in God's Light",
+      "author": "Pastor Johnson",
+      "price": 15.99,
+      "category": "Spiritual Growth",
+      "description": "A powerful journey of faith and spiritual growth, exploring how to maintain a close relationship with God in daily life.",
+      "pages": 256,
+      "isbn": "978-1-234567-89-0",
+      "inStock": true,
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "Seeds of Faith",
+      "author": "Dr. Sarah Williams",
+      "price": 12.99,
+      "category": "Christian Living",
+      "description": "Planting faith for a fruitful Christian life, with practical guidance on growing spiritually.",
+      "pages": 192,
+      "isbn": "978-1-234567-90-6",
+      "inStock": true,
+      "featured": true
+    },
+    {
+      "id": 3,
+      "title": "Light in Darkness",
+      "author": "Rev. Michael Brown",
+      "price": 18.50,
+      "category": "Hope & Healing",
+      "description": "Finding hope during life's difficult moments, with biblical wisdom for overcoming challenges.",
+      "pages": 304,
+      "isbn": "978-1-234567-91-3",
+      "inStock": true,
+      "featured": false
+    },
+    {
+      "id": 4,
+      "title": "The Prayer Warrior",
+      "author": "Sister Mary Grace",
+      "price": 14.99,
+      "category": "Prayer",
+      "description": "Strengthening your prayer life and connection with God through effective prayer strategies.",
+      "pages": 224,
+      "isbn": "978-1-234567-92-0",
+      "inStock": true,
+      "featured": true
+    },
+    {
+      "id": 5,
+      "title": "Biblical Foundations",
+      "author": "Pastor David Lee",
+      "price": 22.99,
+      "category": "Bible Study",
+      "description": "Essential teachings for new believers, covering fundamental Christian doctrines and practices.",
+      "pages": 384,
+      "isbn": "978-1-234567-93-7",
+      "inStock": false,
+      "featured": false
+    },
+    {
+      "id": 6,
+      "title": "Worship & Praise",
+      "author": "Music Minister Lisa",
+      "price": 16.99,
+      "category": "Worship",
+      "description": "Exploring the heart of Christian worship and how music connects us to God.",
+      "pages": 240,
+      "isbn": "978-1-234567-94-4",
+      "inStock": true,
+      "featured": false
+    },
+    {
+      "id": 7,
+      "title": "Family of Faith",
+      "author": "Pastor Johnson & Wife",
+      "price": 19.99,
+      "category": "Family",
+      "description": "Building strong Christian families that honor God in all they do.",
+      "pages": 288,
+      "isbn": "978-1-234567-95-1",
+      "inStock": true,
+      "featured": false
+    }
+  ],
+  "upcomingPrograms": [
+    {
+      "id": 1,
+      "title": "Annual Faith Conference",
+      "date": "2024-12-15",
+      "time": "9:00 AM - 6:00 PM",
+      "location": "Main Sanctuary",
+      "speaker": "Guest Speaker: Bishop Thomas",
+      "description": "Join us for a day of powerful teachings, worship, and fellowship with believers from across the region.",
+      "registrationRequired": true,
+      "cost": 25.00,
+      "capacity": 500,
+      "registered": 342,
+      "category": "Conference"
+    },
+    {
+      "id": 2,
+      "title": "Christmas Cantata",
+      "date": "2024-12-22",
+      "time": "7:00 PM",
+      "location": "Main Sanctuary",
+      "speaker": "World Lighters Choir",
+      "description": "Celebrate the birth of Jesus with our choir's special Christmas performance featuring traditional and contemporary songs.",
+      "registrationRequired": false,
+      "cost": 0,
+      "capacity": 800,
+      "registered": 0,
+      "category": "Performance"
+    },
+    {
+      "id": 3,
+      "title": "New Year Prayer Vigil",
+      "date": "2024-12-31",
+      "time": "10:00 PM - 1:00 AM",
+      "location": "Prayer Chapel",
+      "speaker": "Pastor Johnson & Team",
+      "description": "End the year in prayer and start the new year with God's blessings. A time of reflection, prayer, and worship.",
+      "registrationRequired": false,
+      "cost": 0,
+      "capacity": 200,
+      "registered": 0,
+      "category": "Prayer Event"
+    },
+    {
+      "id": 4,
+      "title": "Youth Winter Retreat",
+      "date": "2025-01-12",
+      "time": "Friday - Sunday",
+      "location": "Camp Galilee",
+      "speaker": "Youth Pastor Mark",
+      "description": "A weekend of fun, fellowship, and spiritual growth for our youth including games, worship, and biblical teachings.",
+      "registrationRequired": true,
+      "cost": 75.00,
+      "capacity": 50,
+      "registered": 38,
+      "category": "Retreat"
+    },
+    {
+      "id": 5,
+      "title": "Women's Ministry Brunch",
+      "date": "2025-01-20",
+      "time": "10:00 AM - 12:00 PM",
+      "location": "Fellowship Hall",
+      "speaker": "Sister Mary Grace",
+      "description": "Fellowship, food, and inspirational teaching for women of all ages. Come and be encouraged!",
+      "registrationRequired": true,
+      "cost": 15.00,
+      "capacity": 75,
+      "registered": 42,
+      "category": "Fellowship"
+    },
+    {
+      "id": 6,
+      "title": "Men's Brotherhood Meeting",
+      "date": "2025-01-27",
+      "time": "8:00 AM - 10:00 AM",
+      "location": "Conference Room",
+      "speaker": "Deacon Robert Smith",
+      "description": "Building stronger men of faith through fellowship, study, and accountability partnerships.",
+      "registrationRequired": false,
+      "cost": 0,
+      "capacity": 30,
+      "registered": 0,
+      "category": "Fellowship"
+    }
+  ],
+  "sermonVideos": [
+    {
+      "id": 1,
+      "title": "The Power of Faith",
+      "speaker": "Pastor Johnson",
+      "date": "2024-12-10",
+      "duration": "45:30",
+      "series": "Faith that Moves Mountains",
+      "description": "Discover the transformative power of unwavering faith in God and how it can change your circumstances.",
+      "scripture": "Matthew 17:20",
+      "views": 1250,
+      "likes": 89,
+      "videoUrl": "#",
+      "thumbnail": "faith-power.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Walking in Love",
+      "speaker": "Dr. Sarah Williams",
+      "date": "2024-12-03",
+      "duration": "38:15",
+      "series": "Living Like Jesus",
+      "description": "How to live a life that reflects God's love to others in practical, everyday ways.",
+      "scripture": "1 John 4:7-8",
+      "views": 987,
+      "likes": 76,
+      "videoUrl": "#",
+      "thumbnail": "walking-love.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Preparing for Purpose",
+      "speaker": "Youth Pastor Mark",
+      "date": "2024-11-26",
+      "duration": "42:22",
+      "series": "Your Divine Destiny",
+      "description": "Finding and fulfilling your God-given purpose in life, especially relevant for young adults.",
+      "scripture": "Jeremiah 29:11",
+      "views": 1456,
+      "likes": 112,
+      "videoUrl": "#",
+      "thumbnail": "purpose-prep.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Thanksgiving Praise",
+      "speaker": "Music Ministry",
+      "date": "2024-11-24",
+      "duration": "35:45",
+      "series": "Special Services",
+      "description": "Special Thanksgiving worship service highlights featuring praise, worship, and testimonies of gratitude.",
+      "scripture": "Psalm 100:4",
+      "views": 2103,
+      "likes": 156,
+      "videoUrl": "#",
+      "thumbnail": "thanksgiving-praise.jpg"
+    },
+    {
+      "id": 5,
+      "title": "The Gift of Grace",
+      "speaker": "Pastor Johnson",
+      "date": "2024-11-19",
+      "duration": "41:18",
+      "series": "God's Amazing Grace",
+      "description": "Understanding and receiving God's amazing grace that covers all our sins and failures.",
+      "scripture": "Ephesians 2:8-9",
+      "views": 1789,
+      "likes": 134,
+      "videoUrl": "#",
+      "thumbnail": "gift-grace.jpg"
+    },
+    {
+      "id": 6,
+      "title": "Building Strong Families",
+      "speaker": "Rev. Michael Brown",
+      "date": "2024-11-12",
+      "duration": "48:30",
+      "series": "Kingdom Families",
+      "description": "Biblical principles for healthy family relationships that honor God and strengthen bonds.",
+      "scripture": "Joshua 24:15",
+      "views": 1342,
+      "likes": 98,
+      "videoUrl": "#",
+      "thumbnail": "strong-families.jpg"
+    }
+  ],
+  "testimonies": [
+    {
+      "id": 1,
+      "name": "Jennifer Martinez",
+      "title": "Healing and Restoration",
+      "date": "2024-11-15",
+      "content": "God completely healed my marriage after years of struggle. Through the prayers and support of this church family, my husband and I found our way back to each other and to God.",
+      "category": "Healing"
+    },
+    {
+      "id": 2,
+      "name": "David Thompson",
+      "title": "Financial Breakthrough",
+      "date": "2024-10-28",
+      "content": "After losing my job, I thought it was over. But God provided in ways I never imagined. Within two months, I had a better job with higher pay. God is faithful!",
+      "category": "Provision"
+    },
+    {
+      "id": 3,
+      "name": "Maria Santos",
+      "title": "Addiction Freedom",
+      "date": "2024-10-10",
+      "content": "I was bound by addiction for 15 years. Through the love and prayers of this church, and God's power, I've been clean for 8 months now. God sets the captives free!",
+      "category": "Deliverance"
+    }
+  ]
+}

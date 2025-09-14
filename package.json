@@ -1,0 +1,29 @@
+{
+  "name": "world-lighters-church-app",
+  "version": "1.0.0",
+  "description": "A comprehensive church ministry app for World Lighters Church featuring service times, activities, book sales, offerings, upcoming programs, and video content",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000 --open=/index.html",
+    "build": "echo 'Static site - no build process needed'",
+    "dev": "live-server --port=3000 --open=/index.html"
+  },
+  "keywords": [
+    "church",
+    "ministry",
+    "world-lighters",
+    "religion",
+    "community",
+    "donations",
+    "videos"
+  ],
+  "author": "World Lighters Church",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.0",
+    "bootstrap-icons": "^1.11.0"
+  }
+}
