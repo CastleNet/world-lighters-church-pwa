@@ -4,6 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>World Lighters Church - Ministry App</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Illuminating the world with God's love and light. A comprehensive church ministry app featuring service times, activities, book sales, offerings, upcoming programs, and video content.">
+    <meta name="theme-color" content="#0d6efd">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="World Lighters Church">
+    <meta name="msapplication-TileColor" content="#0d6efd">
+    <meta name="msapplication-TileImage" content="/icons/icon-144x144.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-72x72.png">
+    
+    <!-- External CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -310,8 +333,125 @@
         </div>
     </div>
 
+    <!-- PWA Install Button -->
+    <div id="pwa-install-banner" class="position-fixed bottom-0 start-50 translate-middle-x p-3" style="display: none; z-index: 1050;">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h6 class="card-title mb-2">📱 Install World Lighters Church App</h6>
+                <p class="card-text small mb-3">Add to your home screen for quick access!</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <button id="pwa-install-btn" class="btn btn-primary btn-sm">Install App</button>
+                    <button id="pwa-dismiss-btn" class="btn btn-outline-secondary btn-sm">Not Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/app.js"></script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', async () => {
+                try {
+                    const registration = await navigator.serviceWorker.register('/sw.js');
+                    console.log('Service Worker registered successfully:', registration.scope);
+                    
+                    // Check for updates
+                    registration.addEventListener('updatefound', () => {
+                        const newWorker = registration.installing;
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                // New content available, show update notification
+                                console.log('New content available! Please refresh.');
+                            }
+                        });
+                    });
+                } catch (error) {
+                    console.log('Service Worker registration failed:', error);
+                }
+            });
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        let installBanner = document.getElementById('pwa-install-banner');
+        let installBtn = document.getElementById('pwa-install-btn');
+        let dismissBtn = document.getElementById('pwa-dismiss-btn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // Prevent the mini-infobar from appearing on mobile
+            e.preventDefault();
+            // Stash the event so it can be triggered later
+            deferredPrompt = e;
+            // Show install banner after a short delay
+            setTimeout(() => {
+                if (!localStorage.getItem('pwa-dismissed')) {
+                    installBanner.style.display = 'block';
+                }
+            }, 3000);
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            
+            // Show the install prompt
+            deferredPrompt.prompt();
+            // Wait for the user to respond to the prompt
+            const { outcome } = await deferredPrompt.userChoice;
+            
+            if (outcome === 'accepted') {
+                console.log('User accepted the install prompt');
+            } else {
+                console.log('User dismissed the install prompt');
+            }
+            
+            // Clear the deferredPrompt
+            deferredPrompt = null;
+            installBanner.style.display = 'none';
+        });
+
+        dismissBtn.addEventListener('click', () => {
+            installBanner.style.display = 'none';
+            localStorage.setItem('pwa-dismissed', 'true');
+        });
+
+        // Handle successful installation
+        window.addEventListener('appinstalled', () => {
+            console.log('World Lighters Church PWA was installed successfully!');
+            installBanner.style.display = 'none';
+            deferredPrompt = null;
+            
+            // Optional: Show thank you message
+            setTimeout(() => {
+                alert('🎉 Thank you for installing the World Lighters Church app! You can now access it from your home screen.');
+            }, 1000);
+        });
+
+        // iOS Safari Install Instructions
+        function isIOS() {
+            return /iPad|iPhone|iPod/.test(navigator.userAgent);
+        }
+
+        function isInStandaloneMode() {
+            return (window.matchMedia('(display-mode: standalone)').matches) || (window.navigator.standalone) || document.referrer.includes('android-app://');
+        }
+
+        if (isIOS() && !isInStandaloneMode()) {
+            // Show iOS install instructions after delay
+            setTimeout(() => {
+                if (!localStorage.getItem('ios-install-shown')) {
+                    const showInstructions = confirm('📱 Install World Lighters Church app on your iPhone!\n\n1. Tap the Share button below\n2. Scroll down and tap "Add to Home Screen"\n3. Tap "Add" to install\n\nWould you like to see these instructions again later?');
+                    
+                    if (!showInstructions) {
+                        localStorage.setItem('ios-install-shown', 'true');
+                    }
+                }
+            }, 5000);
+        }
+    </script>
 </body>
 </html>

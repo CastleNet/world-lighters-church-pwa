@@ -1,0 +1,95 @@
+# PWA Configuration for Apache/cPanel
+# World Lighters Church App
+
+# Block ad injection and tracking scripts
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Block suspicious requests
+    RewriteCond %{QUERY_STRING} chronos [NC,OR]
+    RewriteCond %{QUERY_STRING} youseasky [NC,OR] 
+    RewriteCond %{QUERY_STRING} obseu [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# Prevent iframe embedding from suspicious domains
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Content-Security-Policy "frame-ancestors 'self';"
+</IfModule>
+
+# MIME Types for PWA files
+AddType application/manifest+json .webmanifest
+AddType application/manifest+json .json
+AddType text/cache-manifest .appcache
+
+# Service Worker MIME Type
+<Files "sw.js">
+    Header set Content-Type "text/javascript"
+    Header set Service-Worker-Allowed "/"
+</Files>
+
+# Security Headers for PWA
+<IfModule mod_headers.c>
+    # Enable HTTPS redirect (if you have SSL)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    
+    # PWA Security
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Allow service worker from root
+    <Files "sw.js">
+        Header set Service-Worker-Allowed "/"
+    </Files>
+</IfModule>
+
+# Cache Control for PWA Performance
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Cache manifest and service worker for 0 seconds (always check for updates)
+    <Files "manifest.json">
+        ExpiresDefault "access plus 0 seconds"
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </Files>
+    
+    <Files "sw.js">
+        ExpiresDefault "access plus 0 seconds"
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </Files>
+    
+    # Cache static assets
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType application/json "access plus 1 week"
+</IfModule>
+
+# Gzip Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/manifest+json
+</IfModule>
+
+# Pretty URLs (Optional - if you want clean URLs)
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^.]+)$ $1.html [NC,L]
+
+# Force HTTPS (if you have SSL certificate)
+# Uncomment these lines if you have SSL:
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

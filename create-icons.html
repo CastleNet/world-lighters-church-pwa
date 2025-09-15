@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Generator for World Lighters Church PWA</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .icon-preview { display: inline-block; margin: 10px; text-align: center; }
+        .icon-preview canvas { border: 1px solid #ccc; margin-bottom: 5px; }
+        button { padding: 10px 20px; background: #0d6efd; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #0b5ed7; }
+        .instructions { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>🌟 World Lighters Church PWA Icons Generator</h1>
+    
+    <div class="instructions">
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Click "Generate All Icons" to create icons in all required sizes</li>
+            <li>Right-click each icon and "Save image as..." to download</li>
+            <li>Save them in the <strong>icons/</strong> folder with the exact names shown</li>
+            <li>Or use the "Download All" button to get a zip file</li>
+        </ol>
+    </div>
+
+    <button onclick="generateAllIcons()">🎨 Generate All Icons</button>
+    <button onclick="downloadAllIcons()">💾 Download All Icons</button>
+    <button onclick="clearIcons()">🗑️ Clear All</button>
+
+    <div id="icons-container"></div>
+
+    <script>
+        const iconSizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        let generatedIcons = {};
+
+        function createIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Create gradient background (church theme colors)
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#0d6efd');  // Primary blue
+            gradient.addColorStop(0.5, '#667eea'); // Light blue
+            gradient.addColorStop(1, '#764ba2');   // Purple
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Add light/sun icon in the center
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const sunRadius = size * 0.15;
+            const rayLength = size * 0.25;
+            
+            // Draw sun rays
+            ctx.strokeStyle = '#ffd700';  // Gold color
+            ctx.lineWidth = size * 0.02;
+            ctx.lineCap = 'round';
+            
+            for (let i = 0; i < 12; i++) {
+                const angle = (i * 30) * Math.PI / 180;
+                const startX = centerX + Math.cos(angle) * (sunRadius + size * 0.05);
+                const startY = centerY + Math.sin(angle) * (sunRadius + size * 0.05);
+                const endX = centerX + Math.cos(angle) * rayLength;
+                const endY = centerY + Math.sin(angle) * rayLength;
+                
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+            }
+            
+            // Draw sun center
+            ctx.fillStyle = '#ffd700';
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, sunRadius, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Add inner glow
+            ctx.fillStyle = '#ffeb3b';
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, sunRadius * 0.7, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Add church name (for larger icons)
+            if (size >= 192) {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `bold ${size * 0.08}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.fillText('WORLD', centerX, centerY + size * 0.35);
+                ctx.fillText('LIGHTERS', centerX, centerY + size * 0.45);
+            }
+            
+            return canvas;
+        }
+
+        function generateAllIcons() {
+            const container = document.getElementById('icons-container');
+            container.innerHTML = '';
+            
+            iconSizes.forEach(size => {
+                const canvas = createIcon(size);
+                const preview = document.createElement('div');
+                preview.className = 'icon-preview';
+                
+                const label = document.createElement('div');
+                label.textContent = `icon-${size}x${size}.png`;
+                
+                preview.appendChild(canvas);
+                preview.appendChild(label);
+                container.appendChild(preview);
+                
+                // Store for download
+                generatedIcons[size] = canvas.toDataURL('image/png');
+            });
+        }
+
+        async function downloadAllIcons() {
+            if (Object.keys(generatedIcons).length === 0) {
+                alert('Please generate icons first!');
+                return;
+            }
+
+            // Create and download each icon
+            for (const [size, dataUrl] of Object.entries(generatedIcons)) {
+                const link = document.createElement('a');
+                link.download = `icon-${size}x${size}.png`;
+                link.href = dataUrl;
+                link.click();
+                
+                // Small delay between downloads
+                await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            
+            alert('All icons downloaded! Save them to the icons/ folder.');
+        }
+
+        function clearIcons() {
+            document.getElementById('icons-container').innerHTML = '';
+            generatedIcons = {};
+        }
+
+        // Generate icons on page load
+        window.addEventListener('load', () => {
+            generateAllIcons();
+        });
+    </script>
+</body>
+</html>
